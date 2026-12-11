@@ -24,6 +24,30 @@
           "value": "该猜想要求加强随机置换 ADMM 的期望更新谱半径界，去掉最小 Gram 特征值的系数对块数的显式依赖。"
         }
       },
+      "review": {
+        "boundary_cases": "Single blocks, unit-width blocks and repeated eigenvalues are included. The dimensions are positive and equality in the asserted bound is allowed.",
+        "correspondence": {
+          "conclusion": "The expected update has spectral radius at most one minus half of the least Gram eigenvalue, with the same coefficient for every block count.",
+          "correspondence": "Dependent finite indices encode the column blocks. Block products and a finite sum give the expected update, and characteristic determinants encode the two eigenvalue conditions.",
+          "definitions": "The paper uses the uniform mean of the augmented update products, the least eigenvalue of the Gram matrix and the maximum modulus of the complex update eigenvalues.",
+          "hypotheses": "The real square block matrix is nonsingular, all block sizes and the block count are positive, and each diagonal Gram block is an identity. The paper fixes the penalty to one.",
+          "reviewer": "site-review-8ePULCrtQhq95lRRgwdDVJAitv8cijcuD8YA1ItR8cs",
+          "scope": "The frozen statement captures the display in the final remark of Theorem Four’s proof. The algorithmic complexity conjecture on page nineteen and the projection conjecture on page twenty state distinct conclusions.",
+          "source_statement": "The final remark in Section Four, subsection Five, explicitly conjectures the stronger spectral-radius bound under the hypotheses of Theorem Four."
+        },
+        "dependencies": "The target imports Mathlib for finite permutations, matrix products, inverses and determinants, real and complex arithmetic and norms. The paper’s definitions appear in Sections One through Three.",
+        "domains": "The coefficient and update matrices are real. The Gram spectrum is real by symmetry, and the update spectrum is considered over the complex field.",
+        "evidence": {
+          "audit_sha256": "495a67f0d78306e4821bef31b80b87e4c6f9239f8b411cdf0cb02bc9ca4435fa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "41b66a5ec4f340ca7b893a0e317dea4c433a5f3c31b58bfa255e9dcde631b8c8"
+        },
+        "nonvacuity": "The identity is admissible for every permitted partition. Each update inverse exists by triangularity and both spectra are nonempty in positive dimension.",
+        "preparer": "site-publication-df9b90780f0a065353a60a082269989061070bca",
+        "reviewer": "site-review-8ePULCrtQhq95lRRgwdDVJAitv8cijcuD8YA1ItR8cs",
+        "source_sha256": "2431bd934cebaa6b5dde4a77f82d38f24067ba5d7e84773ab6c0ad8c14fff7ff",
+        "target_digest": "a1ed96d595b6d013b2d58fbcb0464c18de4e749799dd3bbb4c8575f9f90638cd"
+      },
       "source": {
         "authors": [
           "Ruoyu Sun",
@@ -36,7 +60,7 @@
         "revision": "df9b90780f0a065353a60a082269989061070bca",
         "sha256": "2431bd934cebaa6b5dde4a77f82d38f24067ba5d7e84773ab6c0ad8c14fff7ff"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a1ed96d595b6d013b2d58fbcb0464c18de4e749799dd3bbb4c8575f9f90638cd"
     }
   }
