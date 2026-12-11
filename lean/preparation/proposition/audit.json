@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One block and blocks of size one are included. The two positivity conditions ensure nonzero total dimension.",
+      "clause": "input-domain",
+      "conclusion": "The spectral bound is asserted for every admissible matrix. The choice of row labels leaves all square real matrices available.",
+      "definitions": "The dependent sum indexes each column by a block and a position within it. The same finite set labels the physical rows.",
+      "dependencies": "This comparison uses finite index relabeling and the determinant criterion for nonsingularity of a real square matrix.",
+      "hypotheses": "A nonzero determinant is precisely the nonsingularity required for the square coefficient matrix of the linear system.",
+      "nonvacuity": "For every permitted size list the identity matrix is admissible, since it is invertible with identity diagonal Gram blocks.",
+      "quantifiers": "The binders range over every positive block count, every choice of positive block sizes and every real square input matrix of their total size.",
+      "scope_and_credit": "Sun, Luo and Ye set up a square real linear system in Section Two. Their conjecture inherits the setting of Theorem Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A block with one column requires a unit norm. Larger blocks also require pairwise orthogonality of distinct columns.",
+      "clause": "unit-gram-blocks",
+      "conclusion": "The diagonal Gram block is the identity of the corresponding size. These are the column normalization hypotheses of the sharper bound.",
+      "definitions": "An entry of the transpose times the input is the real dot product of the two indexed columns. The condition specifies the entries of an identity block.",
+      "dependencies": "Real matrix multiplication and transpose compute the Gram entries. Identity entries give the diagonal pattern on each finite block.",
+      "hypotheses": "Theorem Four requires each column block to be orthonormal and the full matrix to be nonsingular. Cross-block inner products are unrestricted.",
+      "nonvacuity": "The full identity matrix satisfies all the within-block tests under any of the permitted partitions.",
+      "quantifiers": "The Gram condition is asserted in every block and for every ordered pair of columns within that block.",
+      "scope_and_credit": "The unit Gram block condition comes from Theorem Four on page nineteen of the source. Its proof ends with the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal block positions retain the entire diagonal block. With one block the mask retains the full Gram matrix.",
+      "clause": "permuted-lower-gram",
+      "conclusion": "Lean compares the inverse position of the column block with that of the row block in the weak inequality of equation nineteen.",
+      "definitions": "The inverse permutation gives the positions of original block labels. An entry is retained when the column position is at most the row position.",
+      "dependencies": "Finite permutations and the ordinary order on their position indices implement the lower triangular mask.",
+      "hypotheses": "The mask applies to block positions. The diagonal identity Gram blocks make the resulting reordered triangular matrix invertible.",
+      "nonvacuity": "Every finite block set admits the identity permutation. The triangular matrix has identity diagonal blocks in every permutation order.",
+      "quantifiers": "The lower matrix is defined for every permutation of the entire block set and every pair of matrix indices.",
+      "scope_and_credit": "Sun, Luo and Ye give this lower matrix in equation nineteen and its position-indexed form in equation twenty-one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one block the mean is the single update with weight one. The factorial is positive for all the permitted block counts.",
+      "clause": "uniform-primal-dual-update",
+      "conclusion": "The mean is the primal and dual update in equation thirty-one. The arbitrary right hand side contributes only to the separate affine term in equation seventeen.",
+      "definitions": "The block sum indexes stacked primal and dual variables. The inverse of the augmented left matrix multiplies the right matrix before averaging.",
+      "dependencies": "The product uses the usual inverse of an invertible matrix. The cardinality of the finite permutation set determines the averaging weight.",
+      "hypotheses": "The normalized Gram blocks make the permuted lower matrix invertible. The augmented left matrix has that matrix and an identity as its diagonal blocks.",
+      "nonvacuity": "Each admissible input gives an invertible left matrix for every permutation. The set of permutations is nonempty.",
+      "quantifiers": "There is one linear update for every permutation. Each of the factorially many permutations contributes the same weight.",
+      "scope_and_credit": "Sun, Luo and Ye define the update in Section Two with unit penalty and its uniform expectation in Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues give the same value in the comparison. In dimension one the only Gram eigenvalue is itself the minimum.",
+      "clause": "least-gram-eigenvalue",
+      "conclusion": "The witness is required both to be a root and to minimize the roots. Its value is exactly the least Gram eigenvalue.",
+      "definitions": "The Gram matrix is real symmetric. Subtracting it from the scalar identity gives a singular matrix exactly at a Gram eigenvalue.",
+      "dependencies": "The correspondence uses the real symmetric spectral theorem and the characteristic determinant criterion for eigenvalues.",
+      "hypotheses": "The positive dimension gives a nonempty spectrum. Real symmetry ensures that the comparison over real roots includes every Gram eigenvalue.",
+      "nonvacuity": "The real spectral theorem supplies eigenvalues of the Gram matrix and the finite dimension bounds their number.",
+      "quantifiers": "For each admissible input there is a real characteristic root whose value is no greater than that of every real characteristic root.",
+      "scope_and_credit": "Section One defines the smallest eigenvalue of a real symmetric matrix. The final remark of Section Four uses the Gram matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed. The coefficient is one half at every block count and repeated roots do not affect the bound.",
+      "clause": "spectral-radius-upper-bound",
+      "conclusion": "Every root has modulus at most one minus half of the least Gram eigenvalue. This is equivalent to the same bound on the maximum modulus.",
+      "definitions": "The real update is embedded entry by entry into the complex numbers. The zero characteristic determinant tests whether a scalar is an eigenvalue.",
+      "dependencies": "The equivalence uses the determinant criterion, the fundamental theorem of algebra and the identification of complex norm with modulus.",
+      "hypotheses": "The Gram witness is the least real root. The update has positive dimension and its eigenvalues may be nonreal.",
+      "nonvacuity": "The positive-dimensional mean update has a nonempty finite complex spectrum, so the pointwise bound constrains an actual maximum.",
+      "quantifiers": "For every admissible input the norm bound covers every complex characteristic root of the mean update, including its real roots.",
+      "scope_and_credit": "Sun, Luo and Ye conjecture the sharper bound on page twenty-six. Their proved bound on that page carries a reciprocal block count as an additional factor.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "41b66a5ec4f340ca7b893a0e317dea4c433a5f3c31b58bfa255e9dcde631b8c8",
+  "repository": "lean4human/L4H-20261211-194905-2AC3-RandomlyPermutedAlternatingDirectionSpectralRadiusBound",
+  "reviewer_operation": "site-review-8ePULCrtQhq95lRRgwdDVJAitv8cijcuD8YA1ItR8cs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six correspondences cover the full domain inherited from Theorem Four, the unit Gram blocks, the mask and both augmented matrices, the uniform mean, and the spectra on both sides of the conjectured inequality. Equations seventeen through twenty place the right hand side in the affine term, so it does not occur in the linear map. The final remark asks for the coefficient one half, and the frozen bound asserts that direction for all admissible blocks.",
+  "source_digest": "2431bd934cebaa6b5dde4a77f82d38f24067ba5d7e84773ab6c0ad8c14fff7ff",
+  "target_id": "proposition"
+}

@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be any positive integer, let $d_1,\\ldots,d_n$ be positive integers, and put $N=\\sum_{i=1}^n d_i$. Let $A_i\\in\\mathbb R^{N\\times d_i}$ and assume that $A=[A_1,\\ldots,A_n]$ is invertible and $A_i^\\top A_i=I_{d_i}$ for every $i$. Use the randomly permuted alternating direction method of multipliers for $Ax=b$, with penalty parameter $1$ as in the paper. The right-hand side $b\\in\\mathbb R^N$ is arbitrary. The linear update matrix is independent of $b$.",
+      "id": "input-domain",
+      "lean_fragment": "  ∀ (n : ℕ) (d : Fin n → ℕ),\n    0 < n → (∀ i, 0 < d i) →\n    let Index := Σ i : Fin n, Fin (d i)\n    ∀ (A : Matrix Index Index ℝ),\n      A.det ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n$ be any positive integer, let $d_1,\\ldots,d_n$ be positive integers, and put $N=\\sum_{i=1}^n d_i$. Let $A_i\\in\\mathbb R^{N\\times d_i}$ and assume that $A=[A_1,\\ldots,A_n]$ is invertible and $A_i^\\top A_i=I_{d_i}$ for every $i$. Use the randomly permuted alternating direction method of multipliers for $Ax=b$, with penalty parameter $1$ as in the paper. The right-hand side $b\\in\\mathbb R^N$ is arbitrary. The linear update matrix is independent of $b$.",
+      "id": "unit-gram-blocks",
+      "lean_fragment": "      let gram := A.transpose * A\n      (∀ (i : Fin n) (j k : Fin (d i)),\n        gram ⟨i, j⟩ ⟨i, k⟩ = (if j = k then 1 else 0)) →\n      let identity : Matrix Index Index ℝ := 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each permutation $\\sigma$ of the $n$ blocks, define the blocks of $L_\\sigma$ by\n$$\nL_\\sigma[i,j]=\n\\begin{cases}\nA_i^\\top A_j & \\text{if }\\sigma^{-1}(j)\\le \\sigma^{-1}(i),\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$",
+      "id": "permuted-lower-gram",
+      "lean_fragment": "      let lowerGram (σ : Equiv.Perm (Fin n)) : Matrix Index Index ℝ :=\n        fun i j => if σ.symm j.1 ≤ σ.symm i.1 then gram i j else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The expected update matrix uses the uniform distribution on the permutation group $S_n$ and has the form\n$$\nM=\\frac{1}{n!}\\sum_{\\sigma\\in S_n}\n\\begin{pmatrix} L_\\sigma & 0\\\\ A & I_N\\end{pmatrix}^{-1}\n\\begin{pmatrix} L_\\sigma-A^\\top A & A^\\top\\\\ 0 & I_N\\end{pmatrix}.\n$$\nThe inverse exists for each permutation because, in permutation order, $L_\\sigma$ is block triangular with identity diagonal blocks.",
+      "id": "uniform-primal-dual-update",
+      "lean_fragment": "      let update (σ : Equiv.Perm (Fin n)) :\n          Matrix (Sum Index Index) (Sum Index Index) ℝ :=\n        let L := lowerGram σ\n        (Matrix.fromBlocks L 0 A identity)⁻¹ *\n          Matrix.fromBlocks (L - gram) A.transpose 0 identity\n      let meanUpdate :=\n        ((n.factorial : ℝ)⁻¹) • Finset.univ.sum update",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\rho(M)$ is the maximum modulus of the complex eigenvalues of $M$, and $\\lambda_{\\min}(A^\\top A)$ is the smallest eigenvalue of the real symmetric Gram matrix.",
+      "id": "least-gram-eigenvalue",
+      "lean_fragment": "      ∃ leastEigenvalue : ℝ,\n        (leastEigenvalue • identity - gram).det = 0 ∧\n        (∀ t : ℝ, (t • identity - gram).det = 0 → leastEigenvalue ≤ t) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M$ be the expected one-round primal–dual update matrix defined below. The conjecture asserts that every admissible block matrix $A$ satisfies\n$$\n\\rho(M)\\le 1-\\frac{1}{2}\\lambda_{\\min}(A^\\top A).\n$$\nHere $\\rho(M)$ is the maximum modulus of the complex eigenvalues of $M$, and $\\lambda_{\\min}(A^\\top A)$ is the smallest eigenvalue of the real symmetric Gram matrix.",
+      "id": "spectral-radius-upper-bound",
+      "lean_fragment": "      let complexUpdate : Matrix (Sum Index Index) (Sum Index Index) ℂ :=\n        fun i j => (meanUpdate i j : ℂ)\n      ∃ leastEigenvalue : ℝ,\n        (leastEigenvalue • identity - gram).det = 0 ∧\n        (∀ t : ℝ, (t • identity - gram).det = 0 → leastEigenvalue ≤ t) ∧\n        ∀ z : ℂ,\n          (z • (1 : Matrix (Sum Index Index) (Sum Index Index) ℂ) -\n            complexUpdate).det = 0 →\n          ‖z‖ ≤ 1 - leastEigenvalue / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-df9b90780f0a065353a60a082269989061070bca",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement spells out the uniformly weighted permutation average and compares the spectra by characteristic determinants. It bounds the modulus of every complex update eigenvalue by one minus half of the least Gram eigenvalue.",
+      "credit": "Ruoyu Sun, Zhi-Quan Luo, and Yinyu Ye propose this sharper bound in the final remark of the proof of Theorem Four on page twenty-six of the third arXiv version of On the Efficiency of Random Permutation for ADMM and Coordinate Descent.",
+      "motivation": "The expected primal and dual iterates of randomly permuted ADMM for an invertible linear system are governed by the mean update. The conjecture asks for a spectral-radius bound in which the coefficient of the least Gram eigenvalue is independent of the block count.",
+      "statement": "Let $M$ be the expected one-round primal–dual update matrix defined below. The conjecture asserts that every admissible block matrix $A$ satisfies\n$$\n\\rho(M)\\le 1-\\frac{1}{2}\\lambda_{\\min}(A^\\top A).\n$$\nHere $\\rho(M)$ is the maximum modulus of the complex eigenvalues of $M$, and $\\lambda_{\\min}(A^\\top A)$ is the smallest eigenvalue of the real symmetric Gram matrix.",
+      "title": "The spectral-radius bound for randomly permuted ADMM on linear systems"
+    },
+    "zh": {
+      "contribution": "Lean 陈述明确写出各块置换下更新矩阵的均匀平均，并以特征行列式的根表示特征值。猜想要求每个复特征值的模都至多为一减去格拉姆矩阵最小特征值的一半。",
+      "credit": "Ruoyu Sun、Zhi-Quan Luo 和 Yinyu Ye 在《随机置换在交替方向乘子法与坐标下降中的效率》第三版预印本第二十六页的定理四证明末尾提出了这一加强的谱半径界。",
+      "motivation": "对可逆线性系统使用随机置换交替方向乘子法时，原始变量和对偶变量的期望迭代由平均更新矩阵控制。猜想要求加强谱半径界，使最小格拉姆特征值的系数与块数无关。",
+      "statement": "令 $M$ 为下文定义的一轮原始–对偶期望更新矩阵。猜想断言，每个满足假设的分块矩阵 $A$ 都满足\n$$\n\\rho(M)\\le 1-\\frac{1}{2}\\lambda_{\\min}(A^\\top A).\n$$\n其中 $\\rho(M)$ 是 $M$ 的复特征值的模的最大值，$\\lambda_{\\min}(A^\\top A)$ 是实对称 Gram 矩阵的最小特征值。",
+      "title": "线性系统上随机置换 ADMM 的谱半径界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-194905-2AC3-RandomlyPermutedAlternatingDirectionSpectralRadiusBound",
+  "review_scope": {
+    "boundary_cases": "Single blocks, unit-width blocks and repeated eigenvalues are included. The dimensions are positive and equality in the asserted bound is allowed.",
+    "correspondence": {
+      "conclusion": "The expected update has spectral radius at most one minus half of the least Gram eigenvalue, with the same coefficient for every block count.",
+      "correspondence": "Dependent finite indices encode the column blocks. Block products and a finite sum give the expected update, and characteristic determinants encode the two eigenvalue conditions.",
+      "definitions": "The paper uses the uniform mean of the augmented update products, the least eigenvalue of the Gram matrix and the maximum modulus of the complex update eigenvalues.",
+      "hypotheses": "The real square block matrix is nonsingular, all block sizes and the block count are positive, and each diagonal Gram block is an identity. The paper fixes the penalty to one.",
+      "reviewer": "site-review-8ePULCrtQhq95lRRgwdDVJAitv8cijcuD8YA1ItR8cs",
+      "scope": "The frozen statement captures the display in the final remark of Theorem Four’s proof. The algorithmic complexity conjecture on page nineteen and the projection conjecture on page twenty state distinct conclusions.",
+      "source_statement": "The final remark in Section Four, subsection Five, explicitly conjectures the stronger spectral-radius bound under the hypotheses of Theorem Four."
+    },
+    "dependencies": "The target imports Mathlib for finite permutations, matrix products, inverses and determinants, real and complex arithmetic and norms. The paper’s definitions appear in Sections One through Three.",
+    "domains": "The coefficient and update matrices are real. The Gram spectrum is real by symmetry, and the update spectrum is considered over the complex field.",
+    "nonvacuity": "The identity is admissible for every permitted partition. Each update inverse exists by triangularity and both spectra are nonempty in positive dimension.",
+    "preparer": "site-publication-df9b90780f0a065353a60a082269989061070bca",
+    "reviewer": "site-review-8ePULCrtQhq95lRRgwdDVJAitv8cijcuD8YA1ItR8cs",
+    "source_sha256": "2431bd934cebaa6b5dde4a77f82d38f24067ba5d7e84773ab6c0ad8c14fff7ff",
+    "target_digest": "a1ed96d595b6d013b2d58fbcb0464c18de4e749799dd3bbb4c8575f9f90638cd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ruoyu Sun",
+      "Zhi-Quan Luo",
+      "Yinyu Ye"
+    ],
+    "locator": "Section Four, subsection Five, final remark on PDF page twenty-six of the third arXiv version.",
+    "path": "README.md",
+    "prior_credit": "Sun, Luo, and Ye explicitly propose this sharper spectral-radius bound in the final remark of the proof of Theorem Four.",
+    "revision": "df9b90780f0a065353a60a082269989061070bca",
+    "sha256": "2431bd934cebaa6b5dde4a77f82d38f24067ba5d7e84773ab6c0ad8c14fff7ff"
+  },
+  "source_digest": "2431bd934cebaa6b5dde4a77f82d38f24067ba5d7e84773ab6c0ad8c14fff7ff",
+  "sources": {
+    "README.md": {
+      "sha256": "2431bd934cebaa6b5dde4a77f82d38f24067ba5d7e84773ab6c0ad8c14fff7ff"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (d : Fin n → ℕ),\n    0 < n → (∀ i, 0 < d i) →\n    let Index := Σ i : Fin n, Fin (d i)\n    ∀ (A : Matrix Index Index ℝ),\n      A.det ≠ 0 →\n      let gram := A.transpose * A\n      (∀ (i : Fin n) (j k : Fin (d i)),\n        gram ⟨i, j⟩ ⟨i, k⟩ = (if j = k then 1 else 0)) →\n      let identity : Matrix Index Index ℝ := 1\n      let lowerGram (σ : Equiv.Perm (Fin n)) : Matrix Index Index ℝ :=\n        fun i j => if σ.symm j.1 ≤ σ.symm i.1 then gram i j else 0\n      let update (σ : Equiv.Perm (Fin n)) :\n          Matrix (Sum Index Index) (Sum Index Index) ℝ :=\n        let L := lowerGram σ\n        (Matrix.fromBlocks L 0 A identity)⁻¹ *\n          Matrix.fromBlocks (L - gram) A.transpose 0 identity\n      let meanUpdate :=\n        ((n.factorial : ℝ)⁻¹) • Finset.univ.sum update\n      let complexUpdate : Matrix (Sum Index Index) (Sum Index Index) ℂ :=\n        fun i j => (meanUpdate i j : ℂ)\n      ∃ leastEigenvalue : ℝ,\n        (leastEigenvalue • identity - gram).det = 0 ∧\n        (∀ t : ℝ, (t • identity - gram).det = 0 → leastEigenvalue ≤ t) ∧\n        ∀ z : ℂ,\n          (z • (1 : Matrix (Sum Index Index) (Sum Index Index) ℂ) -\n            complexUpdate).det = 0 →\n          ‖z‖ ≤ 1 - leastEigenvalue / 2\n",
+    "state": "preparing",
+    "target_digest": "a1ed96d595b6d013b2d58fbcb0464c18de4e749799dd3bbb4c8575f9f90638cd"
+  },
+  "target_id": "proposition"
+}
